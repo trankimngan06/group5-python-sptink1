@@ -23,7 +23,18 @@ Phần mềm giúp người dùng quản lý bộ thẻ, tự động tính toá
   - Tính tiến độ học tập theo ngày/tuần.
   - Vẽ biểu đồ thể hiện mức độ ghi nhớ kiến thức.
 
-## 4. Thành viên nhóm (Nhóm 5)
+
+## 4. Cấu trúc thư mục 
+nhom5-python-sptink1/
+│
+├── main.py               # File chạy chính
+├── model.py              # Xử lý dữ liệu (SQLite, CSV)
+├── view.py               # Giao diện (Tkinter/CustomTkinter)
+├── controller.py         # Kết nối Model và View
+└── data/
+    └── the_flashcard.csv # File dữ liệu mẫu (tự tạo sau)
+    
+## 5. Thành viên nhóm (Nhóm 5)
 | STT | Họ và Tên | MSSV | Phân công công việc |
 | :---: | :--- | :--- | :--- |
 | 1 | **Trần Thị Kim Ngân** | 24DH300012 | Nhóm trưởng
