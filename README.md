@@ -25,7 +25,7 @@ Phần mềm giúp người dùng quản lý bộ thẻ, tự động tính toá
 
 
 ## 4. Cấu trúc thư mục 
-nhom5-python-sptink1
+nhom5-python-sptink1/
 │
 ├── main.py               # File chạy chính
 ├── model.py              # Xử lý dữ liệu (SQLite, CSV)
