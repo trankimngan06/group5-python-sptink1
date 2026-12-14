@@ -25,6 +25,8 @@ Phần mềm giúp người dùng quản lý bộ thẻ, tự động tính toá
 
 
 ## 4. Cấu trúc thư mục 
+
+```text
 nhom5-python-sptink1/
 │
 ├── main.py               # File chạy chính
@@ -32,7 +34,7 @@ nhom5-python-sptink1/
 ├── view.py               # Giao diện (Tkinter/CustomTkinter)
 ├── controller.py         # Kết nối Model và View
 └── data/
-    └── the_flashcard.csv # File dữ liệu mẫu (tự tạo sau)
+    └── the_flashcard.csv # File dữ liệu mẫu (tự tạo sau) 
 
 ## 5. Thành viên nhóm (Nhóm 5)
 | STT | Họ và Tên | MSSV | Phân công công việc |
