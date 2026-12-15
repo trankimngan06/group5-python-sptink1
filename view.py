@@ -16,6 +16,35 @@ from typing import Any, Callable
 import customtkinter as ctk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
+from PIL import Image, ImageDraw
+
+
+def _draw_nav_icon(icon_name: str, color: str) -> Image.Image:
+    """Vẽ icon sidebar kích thước cố định (supersampled 4x) để căn thẳng hàng chữ."""
+    size = 72
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    stroke = 6
+
+    if icon_name == "dashboard":
+        draw.rounded_rectangle((10, 38, 24, 62), radius=3, fill=color)
+        draw.rounded_rectangle((29, 22, 43, 62), radius=3, fill=color)
+        draw.rounded_rectangle((48, 12, 62, 62), radius=3, fill=color)
+    elif icon_name == "decks":
+        draw.rounded_rectangle((12, 18, 52, 58), radius=8, outline=color, width=stroke)
+        draw.rounded_rectangle((22, 10, 60, 48), radius=8, outline=color, width=stroke)
+        draw.line((22, 30, 42, 30), fill=color, width=stroke)
+        draw.line((22, 42, 38, 42), fill=color, width=stroke)
+    elif icon_name == "study":
+        draw.ellipse((10, 10, 62, 62), outline=color, width=stroke)
+        draw.ellipse((23, 23, 49, 49), outline=color, width=stroke)
+        draw.ellipse((32, 32, 40, 40), fill=color)
+    elif icon_name == "about":
+        draw.ellipse((10, 10, 62, 62), outline=color, width=stroke)
+        draw.ellipse((32, 20, 40, 28), fill=color)
+        draw.line((36, 33, 36, 52), fill=color, width=stroke)
+
+    return img.resize((18, 18), Image.Resampling.LANCZOS)
 
 
 STATUS_BADGES = {
@@ -210,7 +239,7 @@ class FlashcardView(ctk.CTk):
         self.grid_rowconfigure(0, weight=1)
 
         # Sidebar trái
-        self.sidebar = ctk.CTkFrame(self, width=235, corner_radius=0, fg_color=("#F8FAFC", "#0F172A"))
+        self.sidebar = ctk.CTkFrame(self, width=245, corner_radius=0, fg_color=("#F8FAFC", "#0F172A"))
         self.sidebar.grid(row=0, column=0, sticky="nsew")
         self.sidebar.grid_propagate(False)
 
@@ -231,16 +260,32 @@ class FlashcardView(ctk.CTk):
         ).pack(anchor="w", pady=(2, 0))
 
         self.nav_buttons: dict[str, ctk.CTkButton] = {}
+        self.nav_icons: dict[str, dict[str, ctk.CTkImage]] = {}
         nav_items = [
-            ("dashboard", "📊  Tổng quan & Thống kê"),
-            ("decks", "🗂️  Quản lý Bộ thẻ & Thẻ"),
-            ("study", "🎯  Học tập (Flashcard)"),
-            ("about", "ℹ️  Giới thiệu & Thuật toán"),
+            ("dashboard", "Tổng quan & Thống kê"),
+            ("decks", "Quản lý Bộ thẻ & Thẻ"),
+            ("study", "Học tập (Flashcard)"),
+            ("about", "Giới thiệu & Thuật toán"),
         ]
         for key, label in nav_items:
+            normal_img = ctk.CTkImage(
+                light_image=_draw_nav_icon(key, "#334155"),
+                dark_image=_draw_nav_icon(key, "#E2E8F0"),
+                size=(18, 18),
+            )
+            active_white = _draw_nav_icon(key, "#FFFFFF")
+            active_img = ctk.CTkImage(
+                light_image=active_white,
+                dark_image=active_white,
+                size=(18, 18),
+            )
+            self.nav_icons[key] = {"normal": normal_img, "active": active_img}
+
             btn = ctk.CTkButton(
                 self.sidebar,
-                text=label,
+                text=f" {label}",
+                image=normal_img,
+                compound="left",
                 anchor="w",
                 height=42,
                 corner_radius=10,
@@ -323,9 +368,17 @@ class FlashcardView(ctk.CTk):
 
         for key, btn in self.nav_buttons.items():
             if key == tab_key:
-                btn.configure(fg_color=("#2563EB", "#2563EB"), text_color="#FFFFFF")
+                btn.configure(
+                    fg_color=("#2563EB", "#2563EB"),
+                    text_color="#FFFFFF",
+                    image=self.nav_icons[key]["active"],
+                )
             else:
-                btn.configure(fg_color="transparent", text_color=("#334155", "#E2E8F0"))
+                btn.configure(
+                    fg_color="transparent",
+                    text_color=("#334155", "#E2E8F0"),
+                    image=self.nav_icons[key]["normal"],
+                )
 
         if self.controller:
             self.controller.on_tab_changed(tab_key)
@@ -1356,7 +1409,7 @@ class FlashcardView(ctk.CTk):
                 "👥 Thành viên Nhóm 5",
                 "1. Trần Thị Kim Ngân (MSSV: 24DH300012) — Nhóm trưởng\n"
                 "2. Phạm Việt Anh (MSSV: 24DH300001) — Thành viên\n"
-                "3. Ngô Văn Hùng — Thành viên",
+                "3. Ngô Văn Hùng (MSSV: 24DH300023) — Thành viên",
             ),
             (
                 "⚙️ Kiến trúc & Công nghệ sử dụng",
