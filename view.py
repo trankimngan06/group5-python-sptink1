@@ -365,9 +365,9 @@ class FlashcardView(ctk.CTk):
         self.nav_icons: dict[str, dict[str, ctk.CTkImage]] = {}
         nav_items = [
             ("dashboard", "Tổng quan & Thống kê"),
-            ("decks", "Quản lý Bộ thẻ & Thẻ"),
-            ("study", "Học tập (Flashcard)"),
-            ("about", "Giới thiệu & Thuật toán"),
+            ("decks", "Quản lý Thẻ"),
+            ("study", "Học tập"),
+            ("about", "Giới thiệu"),
         ]
         for key, label in nav_items:
             normal_img = ctk.CTkImage(
@@ -539,10 +539,10 @@ class FlashcardView(ctk.CTk):
 
         self.kpi_labels: dict[str, tuple[ctk.CTkLabel, ctk.CTkLabel]] = {}
         kpi_defs = [
-            ("total", "Tổng kho kiến thức", "#8DD5EA"),
-            ("mastery", "Thẻ đã thuộc / Chưa thuộc", "#B7E374"),
-            ("due", "Thẻ cần ôn hôm nay", "#F7BCB4"),
-            ("streak", "Lượt ôn & Chuỗi ngày", "#C5B9DE"),
+            ("total", "Thư viện thẻ", "#8DD5EA"),
+            ("mastery", "Đã thuộc/Chưa thuộc", "#B7E374"),
+            ("due", "Cần ôn hôm nay", "#F7BCB4"),
+            ("streak", "Hoạt động ôn tập", "#C5B9DE"),
         ]
         for col, (key, caption, accent) in enumerate(kpi_defs):
             card = ctk.CTkFrame(
