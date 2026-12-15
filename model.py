@@ -21,7 +21,7 @@ import fsrs
 import numpy as np
 import pandas as pd
 
-
+#hằng số mức đánh giá 
 RATING_FORGOT = 1  # Chưa nhớ -> Rating.Again
 RATING_REVIEW = 2  # Cần ôn lại -> Rating.Hard
 RATING_MASTERED = 3  # Đã thuộc -> Rating.Good
@@ -38,7 +38,7 @@ FSRS_RATING_MAP = {
     RATING_MASTERED: fsrs.Rating.Good,
 }
 
-MASTERY_STATUS_MAP = {
+MASTERY_STATUS_MAP = { 
     RATING_FORGOT: "forgot",
     RATING_REVIEW: "review",
     RATING_MASTERED: "mastered",
