@@ -10,7 +10,7 @@ Phần mềm giúp người dùng quản lý bộ thẻ, tự động tính toá
 | :---: | :--- | :--- | :--- |
 | 1 | **Trần Thị Kim Ngân** | 24DH300012 | Nhóm trưởng
 | 2 | **Phạm Việt Anh** | 24DH300001 | Thành viên
-| 3 | **Ngô Văn Hùng** | [MSSV] | Thành viên
+| 3 | **Ngô Văn Hùng** | 24DH300023 | Thành viên
 
 
 
