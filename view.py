@@ -365,9 +365,9 @@ class FlashcardView(ctk.CTk):
         self.nav_icons: dict[str, dict[str, ctk.CTkImage]] = {}
         nav_items = [
             ("dashboard", "Tổng quan & Thống kê"),
-            ("decks", "Quản lý Thẻ"),
-            ("study", "Học tập"),
-            ("about", "Giới thiệu"),
+            ("decks", "Quản lý Bộ thẻ & Thẻ"),
+            ("study", "Học tập (Flashcard)"),
+            ("about", "Giới thiệu & Thuật toán"),
         ]
         for key, label in nav_items:
             normal_img = ctk.CTkImage(
@@ -539,10 +539,10 @@ class FlashcardView(ctk.CTk):
 
         self.kpi_labels: dict[str, tuple[ctk.CTkLabel, ctk.CTkLabel]] = {}
         kpi_defs = [
-            ("total", "Thư viện thẻ", "#8DD5EA"),
-            ("mastery", "Đã thuộc/Chưa thuộc", "#B7E374"),
-            ("due", "Cần ôn hôm nay", "#F7BCB4"),
-            ("streak", "Hoạt động ôn tập", "#C5B9DE"),
+            ("total", "Tổng kho kiến thức", "#8DD5EA"),
+            ("mastery", "Thẻ đã thuộc / Chưa thuộc", "#B7E374"),
+            ("due", "Thẻ cần ôn hôm nay", "#F7BCB4"),
+            ("streak", "Lượt ôn & Chuỗi ngày", "#C5B9DE"),
         ]
         for col, (key, caption, accent) in enumerate(kpi_defs):
             card = ctk.CTkFrame(
@@ -1085,17 +1085,16 @@ class FlashcardView(ctk.CTk):
             )
             item.pack(fill="x", pady=4)
 
-            btn = ctk.CTkButton(
+            # The entire deck tile is one clickable area, not a separate button.
+            title = ctk.CTkLabel(
                 item,
                 text=deck["name"],
                 anchor="w",
-                fg_color="transparent",
-                hover_color=PALETTE["secondary"],
+                height=28,
                 text_color=PALETTE["text"],
                 font=ctk.CTkFont(size=14, weight="bold"),
-                command=lambda did=deck["id"]: self.controller and self.controller.select_deck(did),
             )
-            btn.pack(fill="x", padx=8, pady=(6, 0))
+            title.pack(fill="x", padx=14, pady=(6, 0))
 
             meta_parts = [p for p in (deck["subject"], deck["topic"]) if p]
             meta_text = " • ".join(meta_parts) if meta_parts else "Chưa phân môn học"
@@ -1119,6 +1118,29 @@ class FlashcardView(ctk.CTk):
                 text_color=("#2D768F", "#8FD3E8"),
                 anchor="w",
             ).pack(fill="x", padx=14, pady=(2, 8))
+
+            # Native bindings include the CTk internal canvas and text labels.
+            # Do not rely on CTkFrame.bind/CTkLabel.bind, which forward events
+            # differently depending on the widget and library version.
+            self._bind_deck_tile(item, deck["id"])
+
+    def _bind_deck_tile(self, item: tk.Misc, deck_id: int) -> None:
+        """Make every native Tk child of a deck tile select that deck."""
+        def select_item(_event):
+            if self.controller is not None:
+                # Redrawing the list destroys the clicked widget; do it after
+                # the current mouse event has finished.
+                self.after_idle(self.controller.select_deck, deck_id)
+            return "break"
+
+        def bind_tree(widget: tk.Misc) -> None:
+            # Bypass CustomTkinter's overridden bind and winfo_children.
+            tk.Misc.bind(widget, "<Button-1>", select_item, add="+")
+            widget.tk.call(widget._w, "configure", "-cursor", "hand2")
+            for child in tk.Misc.winfo_children(widget):
+                bind_tree(child)
+
+        bind_tree(item)
 
     def update_cards_list(self, deck: dict[str, Any] | None, cards: list[dict[str, Any]]) -> None:
         for child in self.card_list_scroll.winfo_children():
